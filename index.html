@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samantha Crochet - Inicio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap'); /* Tipografía Inter */
+
+        :root {
+            --primary-bg: #121212; /* Negro Elegante */
+            --secondary-bg: #282828; /* Gris Interfaz */
+            --accent-color: #FFB6C1; /* Rosa Principal */
+            --text-light: #f9f9f9;
+            --text-dark: #b3b3b3;
+            --border-color: #444;
+            --highlight-color: #383838;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--primary-bg); 
+            color: var(--text-light); 
+            line-height: 1.6;
+        }
+
+        header { 
+            background-color: var(--secondary-bg); 
+            color: var(--text-light); 
+            padding: 15px 30px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 {
+            color: var(--accent-color); 
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        nav { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+        }
+        nav a { 
+            color: var(--text-dark); 
+            text-decoration: none; 
+            font-weight: 500; 
+            padding: 5px 0; 
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent-color);
+        }
+        .nav-icon { 
+            font-size: 20px; 
+            position: relative; 
+        }
+        .nav-icon a { 
+            color: var(--text-dark); 
+        }
+        .nav-icon a:hover {
+            color: var(--accent-color);
+        }
+        .search-bar { 
+            display: flex; 
+            align-items: center; 
+            background-color: var(--highlight-color); 
+            border-radius: 20px; 
+            padding: 5px 15px; 
+            border: 1px solid var(--border-color);
+            margin-right: 15px;
+        }
+        .search-bar input { 
+            background: none; 
+            border: none; 
+            color: var(--text-light); 
+            padding: 5px; 
+            outline: none; 
+            width: 150px; 
+        }
+        .search-bar span {
+            color: var(--text-dark);
+            font-size: 18px;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 30px auto; 
+            padding: 20px; 
+        }
+        
+        /* FILTROS */
+        h2 {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 28px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .filters { 
+            display: flex; 
+            gap: 12px; 
+            margin-bottom: 30px; 
+            overflow-x: auto; 
+            padding-bottom: 10px; 
+            justify-content: flex-start; 
+        }
+        .filter-btn { 
+            background-color: var(--secondary-bg); 
+            color: var(--text-light); 
+            border: none; 
+            padding: 10px 20px; 
+            cursor: pointer; 
+            border-radius: 20px; 
+            font-size: 15px; 
+            white-space: nowrap; 
+            transition: background-color 0.3s, color 0.3s; 
+            font-weight: 500;
+        }
+        .filter-btn:hover {
+            background-color: #3a3a3a;
+        }
+        .filter-btn.active { 
+            background-color: var(--accent-color); 
+            color: var(--primary-bg); /* Texto negro en el activo */
+            font-weight: 700; 
+        }
+
+        /* GRID */
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+        }
+        .product-card { 
+            background-color: var(--secondary-bg); 
+            border: 1px solid var(--border-color); 
+            padding: 20px; 
+            text-align: center; 
+            border-radius: 8px; 
+            box-shadow: 0 8px 15px rgba(0,0,0,0.4); 
+            position: relative; 
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            background-color: #3a3a3a;
+        }
+        .product-card img { 
+            max-width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 4px; 
+            margin-bottom: 15px; 
+            border: 2px solid var(--highlight-color);
+        }
+        .product-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--text-light); 
+        }
+        .product-card p {
+            margin: 5px 0;
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+        .product-card .price {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 17px;
+        }
+        .product-card button { 
+            background-color: var(--accent-color); 
+            color: var(--primary-bg); 
+            border: none; 
+            padding: 10px 20px; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            font-weight: 700; 
+            margin-top: 15px; 
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .product-card button:hover {
+            background-color: #e09ba5; 
+        }
+        
+        /* MENSAJES */
+        .message { 
+            background-color: var(--accent-color); 
+            color: var(--primary-bg); 
+            padding: 12px 20px; 
+            border-radius: 5px; 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            z-index: 1000; 
+            display: none; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+        .cart-count { 
+            position: absolute; 
+            top: -8px; 
+            right: -8px; 
+            background-color: red; 
+            color: white; 
+            border-radius: 50%; 
+            padding: 3px 7px; 
+            font-size: 11px; 
+            font-weight: bold;
+        }
+        .favorite-btn { 
+            background: none; 
+            border: none; 
+            color: var(--text-dark); 
+            cursor: pointer; 
+            position: absolute; 
+            top: 15px; 
+            right: 15px; 
+            font-size: 22px; 
+            z-index: 10; 
+            transition: color 0.2s;
+        }
+        .favorite-btn.active { 
+            color: var(--accent-color); 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Samantha Crochet</h1>
+        <nav>
+            <a href="index.html" class="nav-icon">Inicio</a>
+            <a href="favoritos.html" class="nav-icon">💖 Favoritos</a>
+            <a href="pedidos_recientes.html" class="nav-icon">📦 Pedidos Recientes</a>
+        </nav>
+        <nav>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Buscar productos..." onkeyup="filterProducts()">
+                <span>🔍</span>
+            </div>
+            <div class="nav-icon">
+                <a href="carrito.html">🛒</a>
+                <span class="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Catálogo de Productos ✨</h2>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="Todos" onclick="filterProducts('Todos', this)">Todos</button>
+            <button class="filter-btn" data-filter="Animales" onclick="filterProducts('Animales', this)">Animales</button>
+            <button class="filter-btn" data-filter="Anime" onclick="filterProducts('Anime', this)">Anime</button>
+            <button class="filter-btn" data-filter="Fantasía" onclick="filterProducts('Fantasía', this)">Fantasía</button>
+            <button class="filter-btn" data-filter="Videojuegos" onclick="filterProducts('Videojuegos', this)">Videojuegos</button>
+            <a href="#" class="filter-btn" data-filter="Personalizado" onclick="alert('Simulación de formulario de pedido personalizado.')">Personalizado</a>
+        </div>
+        
+        <div class="product-grid" id="product-list">
+            
+</div>
+    </div>
+
+    <div class="message" id="success-message"></div>
+
+    <script>
+        // DATOS SIMULADOS (Asumimos que estos vendrían de una base de datos)
+        const PRODUCTS = [
+            { id: 1, nombre: 'Perro salchica', precio: 350.00, categoria: 'Animales', img: 'img17.jpg' },
+            { id: 2, nombre: 'Coraline', precio: 300.00, categoria: 'Fantasía', img: 'img11.jpg' },
+            { id: 3, nombre: 'Snoopy', precio: 300, categoria: 'Animales', img: 'img18.jpg' },
+            { id: 4, nombre: 'Link - Legend of Zelda', precio: 300.00, categoria: 'Videojuegos', img: 'Img15.jpg' },
+            { id: 5, nombre: 'Satoru Gojo', precio: 450.00, categoria: 'Anime', img: 'img8.jpg' },
+            { id: 6, nombre: 'Princesa', precio: 350.00, categoria: 'Fantasía', img: 'img16.jpg' },
+        ];
+
+        // Lógica de Carrito y Favoritos con Local Storage
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        let favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+        const cartCountElement = document.querySelector('.cart-count');
+        const messageElement = document.getElementById('success-message');
+        const productListElement = document.getElementById('product-list');
+        const searchInput = document.getElementById('search-input');
+
+        function actualizarContadorCarrito() {
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            cartCountElement.textContent = totalItems;
+        }
+
+        function mostrarMensaje(texto) {
+            messageElement.textContent = texto;
+            messageElement.style.display = 'block';
+            setTimeout(() => { messageElement.style.display = 'none'; }, 3000);
+        }
+
+        function agregarAlCarrito(productoId) {
+            const producto = PRODUCTS.find(p => p.id === productoId);
+            if (!producto) return;
+
+            const itemExistente = carrito.find(item => item.id === productoId);
+            if (itemExistente) {
+                itemExistente.cantidad += 1;
+            } else {
+                carrito.push({...producto, cantidad: 1});
+            }
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            actualizarContadorCarrito();
+            mostrarMensaje(`✔️ ${producto.nombre} agregado al carrito.`);
+        }
+
+        function toggleFavorite(productoId) {
+            const btn = document.querySelector(`.favorite-btn[data-id="${productoId}"]`);
+            const index = favoritos.indexOf(productoId);
+            
+            if (index > -1) {
+                favoritos.splice(index, 1);
+                btn.classList.remove('active');
+                mostrarMensaje('💔 Eliminado de Favoritos.');
+            } else {
+                favoritos.push(productoId);
+                btn.classList.add('active');
+                mostrarMensaje('💖 Añadido a Favoritos.');
+            }
+            localStorage.setItem('favoritos', JSON.stringify(favoritos));
+        }
+
+        function renderProducts(productsToRender) {
+            productListElement.innerHTML = '';
+            productsToRender.forEach(producto => {
+                const isFavorite = favoritos.includes(producto.id) ? 'active' : '';
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <button class="favorite-btn ${isFavorite}" data-id="${producto.id}" onclick="event.stopPropagation(); toggleFavorite(${producto.id})">💖</button>
+                    <a href="producto.html?id=${producto.id}" style="text-decoration: none; color: inherit;">
+                        <img src="${producto.img}" alt="${producto.nombre}">
+                        <h3>${producto.nombre}</h3>
+                        <p>Categoría: ${producto.categoria}</p>
+                        <p class="price">Precio: $${producto.precio.toFixed(2)} MXN</p>
+                    </a>
+                    <button onclick="agregarAlCarrito(${producto.id})">Añadir al Carrito</button>
+                `;
+                productListElement.appendChild(productCard);
+            });
+            if (productsToRender.length === 0) {
+                 productListElement.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; margin-top: 30px; font-size: 1.1em; color: var(--text-dark);">No se encontraron productos con el criterio de búsqueda o filtro.</p>';
+            }
+        }
+        
+        function filterProducts(category = 'Todos', button = null) {
+            // Actualizar botones de filtro
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (button) button.classList.add('active');
+            else { 
+                if (!searchInput.value.toLowerCase()) {
+                    document.querySelector('.filter-btn[data-filter="Todos"]').classList.add('active');
+                }
+            }
+
+            let filtered = PRODUCTS;
+            
+            // 1. Filtrar por Categoría
+            if (category !== 'Todos') {
+                filtered = filtered.filter(p => p.categoria === category);
+            }
+
+            // 2. Filtrar por Búsqueda (Texto)
+            const searchText = searchInput.value.toLowerCase();
+            if (searchText) {
+                filtered = filtered.filter(p => 
+                    p.nombre.toLowerCase().includes(searchText) || 
+                    p.categoria.toLowerCase().includes(searchText)
+                );
+                // Si hay texto de búsqueda, desactiva el filtro "Todos" si estaba activo
+                document.querySelector('.filter-btn[data-filter="Todos"]').classList.remove('active');
+
+            } else if (!button) { // Si se borra la búsqueda y no hay filtro de botón, activa "Todos"
+                 document.querySelector('.filter-btn[data-filter="Todos"]').classList.add('active');
+            }
+
+
+            renderProducts(filtered);
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            actualizarContadorCarrito();
+            filterProducts(); // Muestra todos y activa el filtro "Todos" al inicio
+        });
+    </script>
+</body>
+</html>

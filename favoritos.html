@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Favoritos - Samantha Crochet</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --primary-bg: #121212; 
+            --secondary-bg: #282828; 
+            --accent-color: #FFB6C1; 
+            --text-light: #f9f9f9;
+            --text-dark: #b3b3b3;
+            --border-color: #444;
+            --highlight-color: #383838;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--primary-bg); 
+            color: var(--text-light); 
+            line-height: 1.6;
+        }
+
+        header { 
+            background-color: var(--secondary-bg); 
+            color: var(--text-light); 
+            padding: 15px 30px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            color: var(--accent-color);
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        nav { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+        }
+        nav a { 
+            color: var(--text-dark); 
+            text-decoration: none; 
+            font-weight: 500; 
+            padding: 5px 0; 
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent-color);
+        }
+        .nav-icon { 
+            font-size: 20px; 
+            position: relative; 
+        }
+        .nav-icon a { 
+            color: var(--text-dark); 
+        }
+        .nav-icon a:hover {
+            color: var(--accent-color);
+        }
+        .search-bar { display: none; } 
+
+        .container { 
+            max-width: 1200px; 
+            margin: 30px auto; 
+            padding: 20px; 
+        }
+        h2 {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 28px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+        }
+        .product-card { 
+            background-color: var(--secondary-bg); 
+            border: 1px solid var(--border-color); 
+            padding: 20px; 
+            text-align: center; 
+            border-radius: 8px; 
+            box-shadow: 0 8px 15px rgba(0,0,0,0.4); 
+            position: relative; 
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            background-color: #3a3a3a;
+        }
+        .product-card img { 
+            max-width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 4px; 
+            margin-bottom: 15px; 
+            border: 2px solid var(--highlight-color);
+        }
+        .product-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--text-light); 
+        }
+        .product-card p {
+            margin: 5px 0;
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+        .product-card .price {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 17px;
+        }
+        .product-card button { 
+            background-color: var(--accent-color); 
+            color: var(--primary-bg); 
+            border: none; 
+            padding: 10px 20px; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            font-weight: 700; 
+            margin-top: 15px; 
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .product-card button:hover {
+            background-color: #e09ba5; 
+        }
+        .message { 
+            background-color: var(--accent-color); 
+            color: var(--primary-bg); 
+            padding: 12px 20px; 
+            border-radius: 5px; 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            z-index: 1000; 
+            display: none; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+        .cart-count { 
+            position: absolute; 
+            top: -8px; 
+            right: -8px; 
+            background-color: red; 
+            color: white; 
+            border-radius: 50%; 
+            padding: 3px 7px; 
+            font-size: 11px; 
+            font-weight: bold;
+        }
+        .favorite-btn { 
+            background: none; 
+            border: none; 
+            color: red; 
+            cursor: pointer; 
+            position: absolute; 
+            top: 15px; 
+            right: 15px; 
+            font-size: 22px; 
+            z-index: 10; 
+            transition: color 0.2s;
+        }
+        .favorite-btn:hover {
+            color: #ff3333;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Samantha Crochet</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="favoritos.html" class="nav-icon">💖 Favoritos</a>
+            <a href="pedidos_recientes.html">📦 Pedidos Recientes</a>
+        </nav>
+        <nav>
+            <div class="nav-icon">
+                <a href="carrito.html">🛒</a>
+                <span class="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>💖 Tus Productos Favoritos</h2>
+        <div class="product-grid" id="favorites-list">
+            
+</div>
+    </div>
+
+    <div class="message" id="success-message"></div>
+
+    <script>
+        // DATOS SIMULADOS
+        const PRODUCTS = [
+            { id: 1, nombre: 'Perro salchica', precio: 350.00, categoria: 'Animales', img: 'img17.jpg' },
+            { id: 2, nombre: 'Coraline', precio: 300.00, categoria: 'Fantasía', img: 'img11.jpg' },
+            { id: 3, nombre: 'Snoopy', precio: 300, categoria: 'Animales', img: 'img18.jpg' },
+            { id: 4, nombre: 'Link - Legend of Zelda', precio: 300.00, categoria: 'Videojuegos', img: 'Img15.jpg' },
+            { id: 5, nombre: 'Satoru Gojo', precio: 450.00, categoria: 'Anime', img: 'img8.jpg' },
+            { id: 6, nombre: 'Princesa', precio: 350.00, categoria: 'Fantasía', img: 'img16.jpg' },
+        ];
+        
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        let favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+        const cartCountElement = document.querySelector('.cart-count');
+        const messageElement = document.getElementById('success-message');
+        const favoritesListElement = document.getElementById('favorites-list');
+
+        function actualizarContadorCarrito() {
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            cartCountElement.textContent = totalItems;
+        }
+
+        function mostrarMensaje(texto) {
+            messageElement.textContent = texto;
+            messageElement.style.display = 'block';
+            setTimeout(() => { messageElement.style.display = 'none'; }, 3000);
+        }
+
+        function agregarAlCarrito(productoId) {
+            const producto = PRODUCTS.find(p => p.id === productoId);
+            if (!producto) return;
+
+            const itemExistente = carrito.find(item => item.id === productoId);
+            if (itemExistente) {
+                itemExistente.cantidad += 1;
+            } else {
+                carrito.push({...producto, cantidad: 1});
+            }
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            actualizarContadorCarrito();
+            mostrarMensaje(`✔️ ${producto.nombre} agregado al carrito.`);
+        }
+
+        function toggleFavorite(productoId) {
+            const index = favoritos.indexOf(productoId);
+            if (index > -1) {
+                favoritos.splice(index, 1);
+                localStorage.setItem('favoritos', JSON.stringify(favoritos));
+                mostrarMensaje('💔 Eliminado de Favoritos.');
+                renderFavorites(); // Volver a renderizar la lista para que desaparezca
+            }
+        }
+
+        function renderFavorites() {
+            favoritesListElement.innerHTML = '';
+            const favoriteProducts = PRODUCTS.filter(p => favoritos.includes(p.id));
+
+            if (favoriteProducts.length === 0) {
+                 favoritesListElement.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; margin-top: 30px; font-size: 1.1em; color: var(--text-dark);">Aún no tienes productos marcados como favoritos.</p>';
+                 return;
+            }
+
+            favoriteProducts.forEach(producto => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <button class="favorite-btn" data-id="${producto.id}" onclick="event.stopPropagation(); toggleFavorite(${producto.id})">❌</button>
+                    <a href="producto.html?id=${producto.id}" style="text-decoration: none; color: inherit;">
+                        <img src="${producto.img}" alt="${producto.nombre}">
+                        <h3>${producto.nombre}</h3>
+                        <p class="price">Precio: $${producto.precio.toFixed(2)} MXN</p>
+                    </a>
+                    <button onclick="agregarAlCarrito(${producto.id})">Añadir al Carrito</button>
+                `;
+                favoritesListElement.appendChild(productCard);
+            });
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            actualizarContadorCarrito();
+            renderFavorites();
+        });
+    </script>
+</body>
+</html>

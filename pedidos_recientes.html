@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos Recientes - Samantha Crochet</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --primary-bg: #121212; 
+            --secondary-bg: #282828; 
+            --accent-color: #FFB6C1; 
+            --text-light: #f9f9f9;
+            --text-dark: #b3b3b3;
+            --border-color: #444;
+            --highlight-color: #383838;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--primary-bg); 
+            color: var(--text-light); 
+            line-height: 1.6;
+        }
+
+        header { 
+            background-color: var(--secondary-bg); 
+            color: var(--text-light); 
+            padding: 15px 30px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            color: var(--accent-color);
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        nav { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+        }
+        nav a { 
+            color: var(--text-dark); 
+            text-decoration: none; 
+            font-weight: 500; 
+            padding: 5px 0; 
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent-color);
+        }
+        .nav-icon { 
+            font-size: 20px; 
+            position: relative; 
+        }
+        .nav-icon a { 
+            color: var(--text-dark); 
+        }
+        .nav-icon a:hover {
+            color: var(--accent-color);
+        }
+        .search-bar { display: none; } 
+
+        .container { 
+            max-width: 900px; 
+            margin: 30px auto; 
+            padding: 20px; 
+        }
+        h2 {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 28px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        .order-card { 
+            background-color: var(--secondary-bg); 
+            border: 1px solid var(--border-color); 
+            border-radius: 8px; 
+            margin-bottom: 25px; 
+            padding: 25px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        }
+        .order-header { 
+            display: flex; 
+            justify-content: space-between; 
+            border-bottom: 1px solid var(--border-color); 
+            padding-bottom: 10px; 
+            margin-bottom: 15px; 
+            align-items: center;
+        }
+        .order-header h3 { 
+            margin: 0; 
+            font-size: 20px; 
+            color: var(--text-light);
+        }
+        .order-header p {
+            margin: 0;
+            color: #7FFF00; /* Verde brillante para Entregado */
+            font-weight: 700; 
+            font-size: 15px;
+        }
+        .order-card > p { 
+            margin: 8px 0;
+            color: var(--text-dark);
+            font-size: 15px;
+        }
+        .order-card .total-paid {
+            font-size: 1.2em; 
+            font-weight: 700; 
+            color: var(--accent-color);
+            margin-top: 15px;
+            display: block; 
+        }
+        .order-item { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 10px; 
+            padding-left: 10px;
+        }
+        .order-item img { 
+            width: 50px; 
+            height: 50px; 
+            object-fit: cover; 
+            border-radius: 4px; 
+            margin-right: 15px; 
+            border: 1px solid var(--highlight-color);
+        }
+        .item-details { flex-grow: 1; }
+        .item-details p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        .order-item p {
+            color: var(--text-dark);
+        }
+        .cart-count { 
+            position: absolute; 
+            top: -8px; 
+            right: -8px; 
+            background-color: red; 
+            color: white; 
+            border-radius: 50%; 
+            padding: 3px 7px; 
+            font-size: 11px; 
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Samantha Crochet</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="favoritos.html" class="nav-icon">💖 Favoritos</a>
+            <a href="pedidos_recientes.html">📦 Pedidos Recientes</a>
+        </nav>
+        <nav>
+            <div class="nav-icon">
+                <a href="carrito.html">🛒</a>
+                <span class="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>📦 Mi Historial de Pedidos</h2>
+        <div id="orders-list">
+            
+</div>
+    </div>
+
+    <script>
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        const cartCountElement = document.querySelector('.cart-count');
+        const ordersListElement = document.getElementById('orders-list');
+        
+        // Simulación de pedidos si el Local Storage está vacío
+        const initialPedidos = [
+             { id: 101, fecha: '25/09/2025', total: 449.00, productos: [
+                { nombre: 'Oso Panda Tranquilo', cantidad: 1, precio: 420.00, img: 'https://via.placeholder.com/50x50/FFB6C1/121212?text=Oso' }
+             ]},
+             { id: 102, fecha: '15/10/2025', total: 779.00, productos: [
+                { nombre: 'Conejo Soñador', cantidad: 1, precio: 350.00, img: 'https://via.placeholder.com/50x50/FFB6C1/121212?text=Conejo' },
+                { nombre: 'Kirby Comelón', cantidad: 1, precio: 300.00, img: 'https://via.placeholder.com/50x50/FFB6C1/121212?text=Kirby' }
+             ]},
+        ];
+
+        let pedidos = JSON.parse(localStorage.getItem('pedidos'));
+        // Si no hay pedidos guardados, usa la simulación inicial y la guarda.
+        if (!pedidos || pedidos.length === 0) {
+            pedidos = initialPedidos;
+            localStorage.setItem('pedidos', JSON.stringify(pedidos));
+        }
+
+
+        function actualizarContadorCarrito() {
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            cartCountElement.textContent = totalItems;
+        }
+
+        function renderOrders() {
+            ordersListElement.innerHTML = '';
+
+            if (pedidos.length === 0) {
+                ordersListElement.innerHTML = '<p style="text-align: center; margin-top: 30px; font-size: 1.1em; color: var(--text-dark);">Aún no has realizado ningún pedido.</p>';
+                return;
+            }
+
+            pedidos.forEach(order => {
+                const orderItemsHTML = order.productos.map(item => `
+                    <div class="order-item">
+                        <img src="${item.img}" alt="${item.nombre}">
+                        <div class="item-details">
+                            <p>${item.nombre} (x${item.cantidad})</p>
+                        </div>
+                        <p style="font-weight: 500;">$${(item.precio * item.cantidad).toFixed(2)}</p>
+                    </div>
+                `).join('');
+
+                const orderCard = `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <h3>Pedido #${order.id}</h3>
+                            <p>ENTREGADO</p>
+                        </div>
+                        <p>Fecha: ${order.fecha}</p>
+                        <p class="total-paid">Total Pagado: $${order.total.toFixed(2)} MXN</p>
+                        <div style="margin-top: 15px;">
+                            <h4>Productos:</h4>
+                            ${orderItemsHTML}
+                        </div>
+                    </div>
+                `;
+                ordersListElement.insertAdjacentHTML('beforeend', orderCard);
+            });
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            actualizarContadorCarrito();
+            renderOrders();
+        });
+    </script>
+</body>
+</html>

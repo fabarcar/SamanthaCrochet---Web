@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --primary-bg: #121212; 
+            --secondary-bg: #282828; 
+            --accent-color: #FFB6C1; 
+            --text-light: #f9f9f9;
+            --text-dark: #b3b3b3;
+            --border-color: #444;
+            --highlight-color: #383838;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--primary-bg); 
+            color: var(--text-light); 
+            line-height: 1.6;
+        }
+
+        header { 
+            background-color: var(--secondary-bg); 
+            color: var(--text-light); 
+            padding: 15px 30px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            color: var(--accent-color);
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        nav { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+        }
+        nav a { 
+            color: var(--text-dark); 
+            text-decoration: none; 
+            font-weight: 500; 
+            padding: 5px 0; 
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent-color);
+        }
+        .nav-icon { 
+            font-size: 20px; 
+            position: relative; 
+        }
+        .nav-icon a { 
+            color: var(--text-dark); 
+        }
+        .nav-icon a:hover {
+            color: var(--accent-color);
+        }
+        .search-bar { display: none; } 
+
+        .product-detail-container { 
+            max-width: 900px; 
+            margin: 40px auto; 
+            padding: 30px; 
+            background-color: var(--secondary-bg); 
+            border-radius: 8px; 
+            display: flex; 
+            gap: 30px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+        }
+        .product-image { flex: 1; }
+        .product-image img { 
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 8px; 
+            border: 2px solid var(--highlight-color); 
+        }
+        .product-info { flex: 1; }
+        .product-info h2 { 
+            color: var(--text-light); 
+            font-size: 28px; 
+            margin-bottom: 10px;
+        }
+        .price { 
+            font-size: 26px; 
+            color: var(--accent-color); 
+            font-weight: 700; 
+            margin-bottom: 20px; 
+        }
+        .description { 
+            margin-bottom: 25px; 
+            line-height: 1.7; 
+            color: var(--text-dark);
+            font-size: 15px;
+        }
+        .product-info h3 {
+            color: var(--text-light);
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+        .product-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .product-info ul li {
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+        .add-to-cart-btn { 
+            background-color: var(--accent-color); 
+            color: var(--primary-bg); 
+            border: none; 
+            padding: 12px 25px; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            font-weight: 700; 
+            font-size: 17px;
+            transition: background-color 0.3s;
+        }
+        .add-to-cart-btn:hover {
+            background-color: #e09ba5; 
+        }
+        .message { 
+            background-color: var(--accent-color); 
+            color: var(--primary-bg); 
+            padding: 12px 20px; 
+            border-radius: 5px; 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            z-index: 1000; 
+            display: none; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+        .cart-count { 
+            position: absolute; 
+            top: -8px; 
+            right: -8px; 
+            background-color: red; 
+            color: white; 
+            border-radius: 50%; 
+            padding: 3px 7px; 
+            font-size: 11px; 
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Samantha Crochet</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="favoritos.html" class="nav-icon">💖 Favoritos</a>
+            <a href="pedidos_recientes.html">📦 Pedidos Recientes</a>
+        </nav>
+        <nav>
+            <div class="nav-icon">
+                <a href="carrito.html">🛒</a>
+                <span class="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="product-detail-container">
+        </div>
+
+    <div class="message" id="success-message"></div>
+
+    <script>
+        // DATOS SIMULADOS (Mismos que en index.html)
+        const PRODUCTS = [
+            { id: 1, nombre: 'Perro salchica', precio: 350.00, categoria: 'Animales', img: 'img17.jpg' },
+            { id: 2, nombre: 'Coraline', precio: 300.00, categoria: 'Fantasía', img: 'img11.jpg' },
+            { id: 3, nombre: 'Snoopy', precio: 300, categoria: 'Animales', img: 'img18.jpg' },
+            { id: 4, nombre: 'Link - Legend of Zelda', precio: 300.00, categoria: 'Videojuegos', img: 'Img15.jpg' },
+            { id: 5, nombre: 'Satoru Gojo', precio: 450.00, categoria: 'Anime', img: 'img8.jpg' },
+            { id: 6, nombre: 'Princesa', precio: 350.00, categoria: 'Fantasía', img: 'img16.jpg' },
+        ];
+
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        const cartCountElement = document.querySelector('.cart-count');
+        const messageElement = document.getElementById('success-message');
+        const detailContainer = document.querySelector('.product-detail-container');
+        
+        function actualizarContadorCarrito() {
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            cartCountElement.textContent = totalItems;
+        }
+
+        function mostrarMensaje(texto) {
+            messageElement.textContent = texto;
+            messageElement.style.display = 'block';
+            setTimeout(() => { messageElement.style.display = 'none'; }, 3000);
+        }
+
+        function agregarAlCarrito(producto) {
+            const itemExistente = carrito.find(item => item.id === producto.id);
+            if (itemExistente) {
+                itemExistente.cantidad += 1;
+            } else {
+                carrito.push({...producto, cantidad: 1});
+            }
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            actualizarContadorCarrito();
+            mostrarMensaje(`✔️ ${producto.nombre} agregado al carrito.`);
+        }
+
+        function renderProductDetail() {
+            const params = new URLSearchParams(window.location.search);
+            const productId = parseInt(params.get('id'));
+            const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0]; // Muestra el primero si no hay ID
+            
+            const detallesList = product.detalles.map(d => `<li>${d}</li>`).join('');
+
+            detailContainer.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.img}" alt="${product.nombre}">
+                </div>
+                <div class="product-info">
+                    <h2>${product.nombre}</h2>
+                    <p class="price">$${product.precio.toFixed(2)} MXN</p>
+                    <p class="description">${product.desc}</p>
+                    
+                    <button class="add-to-cart-btn" onclick="handleAddToCart(${product.id}, '${product.nombre}')">Añadir al Carrito</button>
+
+                    <div style="margin-top: 20px;">
+                        <h3>Detalles Adicionales</h3>
+                        <ul>${detallesList}</ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleAddToCart(id, nombre) {
+            const producto = PRODUCTS.find(p => p.id === id);
+            if(producto) agregarAlCarrito(producto);
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            actualizarContadorCarrito();
+            renderProductDetail();
+        });
+    </script>
+</body>
+</html>
